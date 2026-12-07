@@ -33,9 +33,22 @@ namespace Road_Report_Management_System
                 Directory.CreateDirectory("AllReports");
                 Directory.CreateDirectory("Notifications");
 
+              
                 if (!File.Exists(AdminCred))
                 {
                     File.WriteAllText(AdminCred, "admin|" + SimpleHash("admin") + Environment.NewLine);
+                }
+
+                if (!File.Exists("Barangays.txt"))
+                {
+                    string[] barangayList =
+                    {
+                        "Alawijao","Balhaan","Banhigan","Basak","Basiao","Bato","Bugas","Calangcang",
+                        "Candiis","Dagatan","Dobdob","Ginablan","Lambug","Malabago","Malhiao","Manduyong",
+                        "Matutinao","Patong","Poblacion","Sanlagan","Santicon","Sohoton","Sulsugan",
+                        "Talayong","Taytay","Tigbao","Tiguib","Tubod","Zaragosa"
+                    };
+                    File.WriteAllLines("Barangays.txt", barangayList);
                 }
 
                 if (!File.Exists(BarangayCred) && File.Exists("Barangays.txt"))
@@ -54,6 +67,7 @@ namespace Road_Report_Management_System
 
                     File.WriteAllLines(BarangayCred, lines);
                 }
+
             }
             catch (Exception ex) 
             {
@@ -132,7 +146,8 @@ namespace Road_Report_Management_System
 
             while (main) //MAIN DASHBOARD
             {
-                
+                Console.Write("\x1b[3J");
+                Console.Clear();
                 DrawBanner();
                 Console.ResetColor();
 
@@ -190,6 +205,7 @@ namespace Road_Report_Management_System
                         Console.ReadLine();
                         Console.ResetColor();
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         break;
 
                 }
@@ -204,6 +220,7 @@ namespace Road_Report_Management_System
 
                 while (login)
                 {
+                    Console.Write("\x1b[3J");
                     Console.Clear();
                     Console.ForegroundColor = ConsoleColor.Cyan;
                     Console.WriteLine("╔═══════════════════════════╗");
@@ -212,14 +229,29 @@ namespace Road_Report_Management_System
                     Console.WriteLine("║                           ║");
                     Console.WriteLine("╚═══════════════════════════╝");
                     Console.ResetColor();
+                    Console.ForegroundColor = ConsoleColor.DarkGray;
+                    Console.Write("\nEnter 0 to go back\n");
+                    Console.ResetColor();
+
                     Console.Write("\nEnter username: ");
                     Console.ForegroundColor = ConsoleColor.Green;
                     string username = Console.ReadLine();
                     Console.ResetColor();
+
+                    if (username == "0")
+                    {
+                        return;
+                    }
+
                     Console.Write("Enter Password: ");
                     Console.ForegroundColor = ConsoleColor.Green;
                     string password = Console.ReadLine(); 
                     Console.ResetColor();
+
+                    if (password == "0")
+                    {
+                        return;
+                    }
 
                     //Check for user data
                     string loginattempt = $"{username},{password}";
@@ -483,22 +515,43 @@ namespace Road_Report_Management_System
                     Console.WriteLine("║                            ║");
                     Console.WriteLine("╚════════════════════════════╝");
                     Console.ResetColor();
+
+                    Console.ForegroundColor = ConsoleColor.DarkGray;
+                    Console.Write("\nEnter 0 to go back\n");
+                    Console.ResetColor();
+
                     Console.Write("\nEnter your name: ");
                     Console.ForegroundColor = ConsoleColor.Green;
                     string name = Console.ReadLine();
                     Console.ResetColor();
+
+                    if (name == "0")
+                    {
+                        return;
+                    }
+
                     Console.Write("Create username: ");
                     Console.ForegroundColor = ConsoleColor.Green;
                     string username = Console.ReadLine().ToLower();
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                     Console.WriteLine("\n(Password: at least 8 characters, with a number)");
                     Console.ResetColor();
+
+                    if (username == "0")
+                    {
+                        return;
+                    }
+
                     Console.Write("Create Password: ");
                     Console.ForegroundColor = ConsoleColor.Green;
                     string pass = Console.ReadLine();
                     Console.ResetColor();
 
-                    
+                    if (pass == "0")
+                    {
+                        return;
+                    }
+
                     string storeuserdata = $"{username},{pass},{name}";
 
                     if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(pass))
@@ -673,21 +726,35 @@ namespace Road_Report_Management_System
             if (role == "Admin")
             {
                 string file = "credentials/AdminCred.txt";
-
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.Write("\nEnter 0 to go back\n");
+                Console.ResetColor();
                 Console.Write("\nEnter current password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string current = Console.ReadLine();
                 Console.ResetColor();
+                if (current == "0")
+                {
+                    return;
+                }
 
                 Console.Write("Enter new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string newPass = Console.ReadLine();
                 Console.ResetColor();
+                if (newPass == "0")
+                {
+                    return;
+                }
 
                 Console.Write("Confirm new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string confirm = Console.ReadLine();
                 Console.ResetColor();
+                if (confirm == "0")
+                {
+                    return;
+                }
 
                 if (string.IsNullOrWhiteSpace(newPass))
                 {
@@ -754,20 +821,34 @@ namespace Road_Report_Management_System
             {
                 string cfile = "credentials/CitizenCred.txt";
 
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.Write("\nEnter 0 to go back\n");
+                Console.ResetColor();
                 Console.Write("\nEnter current password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string current = Console.ReadLine();
                 Console.ResetColor();
-
+                if (current == "0")
+                {
+                    return;
+                }
                 Console.Write("Enter new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string newPass = Console.ReadLine();
                 Console.ResetColor();
-
+                if (newPass == "0")
+                {
+                    return;
+                }
+             
                 Console.Write("Confirm new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string confirm = Console.ReadLine();
                 Console.ResetColor();
+                if (confirm == "0")
+                {
+                    return;
+                }
 
                 if (string.IsNullOrWhiteSpace(newPass))
                 {
@@ -841,20 +922,36 @@ namespace Road_Report_Management_System
             {
                 string file = "credentials/BarangayCred.txt";
 
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.Write("\nEnter 0 to go back\n");
+                Console.ResetColor();
+
                 Console.Write("\nEnter current password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string current = Console.ReadLine();
                 Console.ResetColor();
-
+                if (current == "0")
+                {
+                    return;
+                }
+               
                 Console.Write("Enter new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string newPass = Console.ReadLine();
-                Console.ResetColor();
+                Console.ResetColor(); 
+                if (newPass == "0")
+                {
+                    return;
+                }
 
                 Console.Write("Confirm new password: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string confirm = Console.ReadLine();
                 Console.ResetColor();
+                if (confirm == "0")
+                {
+                    return;
+                }
 
                 if (string.IsNullOrWhiteSpace(newPass))
                 {
@@ -929,7 +1026,7 @@ namespace Road_Report_Management_System
 
         }
 
-        private readonly ReportManager citizen = new();
+        ReportManager citizen = new ReportManager();
 
         //CITIZEN CHOICE INPUT
         public override void ShowMenu()
@@ -1376,12 +1473,18 @@ namespace Road_Report_Management_System
             Console.WriteLine("                             ╚═════════════════════════════════════════════════════╝");
             Console.ResetColor();
 
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.Write("\nEnter [0] to go back\n");
+                Console.ResetColor();
+                Console.Write("\nEnter Repor ID: ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                string reportid = Console.ReadLine();
+                Console.ResetColor();
 
-            Console.Write("\nEnter Repor ID: ");
-            Console.ForegroundColor = ConsoleColor.Green;
-            string reportid = Console.ReadLine();
-            Console.ResetColor();
-
+                if (reportid == "0" || reportid == "[0]")
+                {
+                    return;
+                }
 
                 if (reportid == "" || reportid.Length != 9)
                 {
@@ -1509,7 +1612,7 @@ namespace Road_Report_Management_System
         {
 
         }
-        ReportManager manager = new ReportManager();
+        ReportManager barangay = new ReportManager();
         public override void ShowMenu()
         {
             bool menu = true;
@@ -1526,9 +1629,9 @@ namespace Road_Report_Management_System
 
                 bool AdminMenu = true;
 
-                int active = manager.CountActive(Name);
-                int critical = manager.CountCrit(Name);
-                int resolved = manager.CountResolved(Name);
+                int active = barangay.CountActive(Name);
+                int critical = barangay.CountCrit(Name);
+                int resolved = barangay.CountResolved(Name);
 
                 while (AdminMenu)
                 {
@@ -1666,7 +1769,7 @@ namespace Road_Report_Management_System
             Console.ResetColor();
 
 
-            manager.FindByBarangay(Name);
+            barangay.FindByBarangay(Name);
             
 
             Console.ForegroundColor = ConsoleColor.DarkGray;
@@ -1695,7 +1798,7 @@ namespace Road_Report_Management_System
             Console.WriteLine("────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────");
             Console.ResetColor();
 
-            manager.LoadAll(true, "barangay", Name);
+            barangay.LoadAll(true, "barangay", Name);
 
             Console.ForegroundColor = ConsoleColor.DarkGray;
             Console.WriteLine("\n                                      Press Enter to go back");
@@ -1760,7 +1863,7 @@ namespace Road_Report_Management_System
                     Console.WriteLine("────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────");
                     Console.ResetColor();
 
-                    manager.GetReportsPriority(true, "barangay", Name);
+                    barangay.GetReportsPriority(true, "barangay", Name);
 
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                     Console.WriteLine("\n                                      Press Enter to go back");
@@ -1828,7 +1931,7 @@ namespace Road_Report_Management_System
                     Console.WriteLine("────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────");
                     Console.ResetColor();
 
-                    manager.SortbyStatus(Status, "barangay", Name);
+                    barangay.SortbyStatus(Status, "barangay", Name);
 
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                     Console.WriteLine("\n                                      Press Enter to go back");
@@ -1885,7 +1988,7 @@ namespace Road_Report_Management_System
                             Console.WriteLine("────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────");
                             Console.ResetColor();
 
-                            manager.FindReport(reportid, "barangay", Name);
+                            barangay.FindReport(reportid, "barangay", Name);
 
                             Console.ForegroundColor = ConsoleColor.DarkGray;
                             Console.WriteLine("\n                                           Press Enter to go back");
@@ -1940,7 +2043,7 @@ namespace Road_Report_Management_System
                 }
 
 
-                if (manager.ReportExists(id, "barangay", Name))
+                if (barangay.ReportExists(id, "barangay", Name))
                 {
                     break;
                 }
@@ -1996,7 +2099,7 @@ namespace Road_Report_Management_System
                 }
 
 
-                if (manager.UpdateStatus(id, newStatus))
+                if (barangay.UpdateStatus(id, newStatus))
                 {
                     AnsiConsole.Progress()
                    .Start(ctx =>
@@ -2018,7 +2121,7 @@ namespace Road_Report_Management_System
                     Console.WriteLine($"  | {"REPORT ID",-10}| {"REPORT TYPE",-15} | {"LOCATION",-28} | {"NEW STATUS",-12} | {"Priority Level",-14}  | {"Date Filed",-10}");
                     Console.WriteLine("────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────");
                     Console.ResetColor();
-                    manager.FindReport(id);
+                    barangay.FindReport(id);
 
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                     Console.WriteLine("\n                                      Press Enter to go back");
@@ -2046,9 +2149,7 @@ namespace Road_Report_Management_System
 
         }
 
-        private readonly ReportManager admin = new();
-        private readonly ReportManager counts = new();
-
+        ReportManager admin = new ReportManager();
        
         public override void ShowMenu()
         {
@@ -2059,9 +2160,9 @@ namespace Road_Report_Management_System
 
             bool AdminMenu = true;
 
-            int active = counts.CountActive();
-            int critical = counts.CountCrit();
-            int resolved = counts.CountResolved();
+            int active = admin.CountActive();
+            int critical = admin.CountCrit();
+            int resolved = admin.CountResolved();
 
             while (AdminMenu)
             {
@@ -2547,12 +2648,18 @@ namespace Road_Report_Management_System
                 Console.WriteLine("                             ╚═════════════════════════════════════════════════════╝");
                 Console.ResetColor();
 
-
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.Write("\nEnter [0] to go back\n");
+                Console.ResetColor();
                 Console.Write("\nEnter Repor ID: ");
                 Console.ForegroundColor = ConsoleColor.Green;
                 string reportid = Console.ReadLine();
                 Console.ResetColor();
 
+                if (reportid == "0" || reportid == "[0]")
+                {
+                    return;
+                }
 
                 if (reportid == "" || reportid.Length != 9)
                 {
@@ -2570,7 +2677,7 @@ namespace Road_Report_Management_System
                       .Start("Searching Report data...", ctx =>
                       {
                           // Simulate work
-                          Thread.Sleep(3000);
+                          Thread.Sleep(1000);
 
                           AnsiConsole.MarkupLine("[green]Search complete![/]");
                       });
@@ -2583,12 +2690,15 @@ namespace Road_Report_Management_System
 
                     admin.FindReport(reportid, "admin");
 
+
                     Console.ForegroundColor = ConsoleColor.DarkGray;
                     Console.WriteLine("\n                                           Press Enter to go back");
                     Console.ReadLine();
                     Console.ResetColor();
+                    return;
 
                 }
+                
             }
         
         }
